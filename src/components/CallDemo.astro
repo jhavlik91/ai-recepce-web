@@ -1,0 +1,93 @@
+---
+/**
+ * Ukázka hovoru.
+ *
+ * Repliky jsou přepsané z běhu `npm run demo` v aplikaci, ne vymyšlené —
+ * včetně toho, že se recepce nejdřív doptá na auto a termín nabídne až
+ * z rozvrhu.
+ */
+const turns = [
+  { who: 'customer', text: 'Dobrý den, potřeboval bych objednat auto na garančku.' },
+  { who: 'system', text: 'kontrola v katalogu: garanční servis = celý pracovní den, od 3 500 Kč' },
+  { who: 'agent', text: 'Jasně, garanční servis. Jaké máte auto — značku, model a rok?' },
+  { who: 'customer', text: 'Je to Škoda Octavia, ročník 2022.' },
+  { who: 'system', text: 'hledání v rozvrhu: 5 volných dnů' },
+  {
+    who: 'agent',
+    text: 'Nejbližší volný termín mám v úterý 25. srpna od osmi. Auto bychom potřebovali přibližně na jeden pracovní den. Vyhovuje vám to?',
+  },
+  { who: 'customer', text: 'Ta středa mi vyhovuje, jmenuju se Jan Novák.' },
+  { who: 'system', text: 'zápis rezervace + událost v Google Calendar + potvrzení e-mailem' },
+  { who: 'agent', text: 'Máte to zapsané, potvrzení vám pošleme e-mailem. Díky!' },
+];
+---
+
+<div class="call">
+  {
+    turns.map((turn) => (
+      <div class={`turn ${turn.who}`}>
+        {turn.who === 'system' ? (
+          <span class="sys">{turn.text}</span>
+        ) : (
+          <>
+            <span class="who">{turn.who === 'customer' ? 'Zákazník' : 'Recepce'}</span>
+            <span class="text">{turn.text}</span>
+          </>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .call {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+
+  .turn {
+    display: flex;
+    flex-direction: column;
+    max-width: 40rem;
+  }
+
+  .turn.customer {
+    align-self: flex-end;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .who {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .text {
+    background: var(--accent-soft);
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius);
+  }
+
+  .turn.agent .text {
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+
+  .sys {
+    align-self: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 0.15rem 0;
+  }
+
+  .sys::before {
+    content: '↳ ';
+  }
+</style>

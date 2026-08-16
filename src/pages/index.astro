@@ -1,0 +1,308 @@
+---
+import Base from '../layouts/Base.astro';
+import CallDemo from '../components/CallDemo.astro';
+
+const title = 'AI digitální recepce — zvedne telefon, odpoví a objedná';
+const description =
+  'Digitální recepce pro autoservisy, pneuservisy, kadeřnictví a další provozy na termíny. Zvedne telefon, odpoví na běžné otázky a rovnou nabídne volný termín — ten se objeví v Google Calendar.';
+
+const forWhom = [
+  { name: 'Autoservis a pneuservis', note: 'Garančka, přezutí, diagnostika, geometrie.' },
+  { name: 'Detailing', note: 'Dlouhé zakázky, kde je potřeba znát rozsah předem.' },
+  { name: 'Kadeřnictví a barber', note: 'Krátké termíny na křeslo, hodně přesunů.' },
+  { name: 'Kosmetika', note: 'Různě dlouhé úkony, opakující se klientky.' },
+  { name: 'Menší servisní firmy', note: 'Výjezdy, které se plánují po dnech.' },
+  { name: 'Řemeslníci', note: 'Telefon zvoní přesně tehdy, když máte ruce v práci.' },
+];
+
+const steps = [
+  {
+    title: 'Zákazník zavolá',
+    body: 'Buď na samostatné číslo, nebo se hovor přesměruje po pár vteřinách, když ho nikdo nezvedne.',
+  },
+  {
+    title: 'Recepce zjistí, co potřebuje',
+    body: 'Mluví česky, ptá se na jednu věc po druhé a nechá se přerušit. Ne „pro rezervaci stiskněte jedna“.',
+  },
+  {
+    title: 'Odpoví podle vašich podkladů',
+    body: 'Otevírací doba, parkování, platby, délky služeb. Když odpověď nezná, řekne to a předá vás kolegovi.',
+  },
+  {
+    title: 'Nabídne skutečně volný termín',
+    body: 'Z vašeho rozvrhu, se správnou délkou. Garančka zabere celý den, přezutí tři čtvrtě hodiny.',
+  },
+  {
+    title: 'Objedná a potvrdí',
+    body: 'Rezervace se zapíše, objeví se ve vašem Google Calendar a zákazníkovi přijde potvrzení.',
+  },
+];
+
+const guarantees = [
+  {
+    title: 'Termíny si nevymýšlí',
+    body: 'Dostupnost počítá rezervační jádro, ne jazykový model. Recepce smí nabídnout jen termín, který jí systém vrátil — je to vynucené v kódu, ne prosbou v instrukcích.',
+  },
+  {
+    title: 'Ceny si nevymýšlí',
+    body: 'U služby, kde chcete cenu potvrdit až po prohlídce, ji recepce neřekne ani na třetí zeptání. Řekne, že cenu potvrdí kolega.',
+  },
+  {
+    title: 'Když neví, předá to člověku',
+    body: 'Neznámý dotaz nekončí pravděpodobnou odpovědí, ale poptávkou se zpětným voláním. Špatná odpověď stojí víc než přiznané „ověřím to“.',
+  },
+  {
+    title: 'Nemusíte se učit nový systém',
+    body: 'Termín se objeví ve vašem kalendáři. Co si do něj zapíšete sami, recepce respektuje a nepřeobjedná přes to.',
+  },
+];
+---
+
+<Base title={title} description={description}>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Digitální recepce pro provozy na termíny</p>
+      <h1>Když vám zákazník zavolá, vždycky se dovolá.</h1>
+      <p class="lead">
+        Recepce zvedne telefon, zjistí co zákazník potřebuje, odpoví na běžné otázky a rovnou mu
+        nabídne volný termín. Rezervace se objeví ve vašem Google Calendar.
+      </p>
+      <p class="actions">
+        <a class="button" href="#kontakt">Chci to vyzkoušet</a>
+        <a class="button secondary" href="#jak-to-funguje">Jak to funguje</a>
+      </p>
+      <p class="muted small">
+        Neprodáváme AI chatbota. Prodáváme to, že hovor někdo vyřídí a termín se objeví v kalendáři.
+      </p>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2>Kolik hovorů vám dnes propadne?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Telefon zvoní, když máte ruce v práci</h3>
+          <p>Zvednout znamená přerušit zakázku. Nezvednout znamená, že zákazník zkusí dalšího.</p>
+        </div>
+        <div class="card">
+          <h3>Většina hovorů je stejná</h3>
+          <p>
+            Kdy máte otevřeno, kolik stojí přezutí, kdy můžu přijet. Odpovědi se nemění, jen se
+            opakují.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Zpětné volání nikdo neudělá</h3>
+          <p>Zmeškaný hovor se večer nevrací. Zákazník už mezitím zavolal jinam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jak-to-funguje">
+    <div class="wrap">
+      <h2>Jak to funguje</h2>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="ukazka">
+    <div class="wrap">
+      <h2>Jak zní hovor</h2>
+      <p class="muted">
+        Skutečný průběh z ukázkového běhu systému, včetně toho, co se přitom děje na pozadí.
+      </p>
+      <CallDemo />
+    </div>
+  </section>
+
+  <section id="jistoty">
+    <div class="wrap">
+      <h2>Čtyři věci, na kterých to stojí</h2>
+      <div class="grid">
+        {
+          guarantees.map((item) => (
+            <div class="card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="pro-koho">
+    <div class="wrap">
+      <h2>Pro koho to je</h2>
+      <div class="grid">
+        {
+          forWhom.map((item) => (
+            <div class="card">
+              <h3>{item.name}</h3>
+              <p class="muted">{item.note}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="muted note">
+        Společné mají jedno: zákazník volá kvůli termínu a část hovorů nikdo nevezme.
+      </p>
+    </div>
+  </section>
+
+  <section id="co-nastavujete">
+    <div class="wrap">
+      <h2>Co po vás chceme</h2>
+      <p>
+        Nasazení stojí na tom, že vyplníte pár věcí — a nic víc. Zbytek je na nás.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Otevírací doba</h3>
+          <p class="muted">Včetně polední pauzy, svátků a dovolené.</p>
+        </div>
+        <div class="card">
+          <h3>Služby a jejich délky</h3>
+          <p class="muted">Přezutí 45 minut, garančka celý den. Plus co se má u které zjistit.</p>
+        </div>
+        <div class="card">
+          <h3>Odpovědi na časté otázky</h3>
+          <p class="muted">Parkování, platby, náhradní vůz, večerní příjem.</p>
+        </div>
+        <div class="card">
+          <h3>Kalendář a telefon</h3>
+          <p class="muted">Google účet a číslo, na které se hovory přesměrují.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="wrap">
+      <h2>Nejen telefon</h2>
+      <p>
+        Stejný rozvrh obsluhuje i váš web. Rezervační formulář se vkládá dvěma řádky a nabízí
+        přesně ty termíny, které recepce nabízí po telefonu — takže se nemůžou rozejít.
+      </p>
+      <pre class="snippet"><code>&lt;div data-air-widget="booking" data-business="vase-firma"&gt;&lt;/div&gt;
+&lt;script src="https://recepce.example/widget.js" defer&gt;&lt;/script&gt;</code></pre>
+      <p class="muted">
+        Časem z toho může být celý digitální vstup do firmy: web, rezervace, chat, poptávky
+        a připomínky na jednom místě.
+      </p>
+    </div>
+  </section>
+
+  <section id="stav">
+    <div class="wrap">
+      <h2>V jaké je to fázi</h2>
+      <p>
+        Rezervační jádro, znalostní báze, konverzační vrstva, webový widget i admin jsou hotové
+        a pokryté testy. Napojení na telefonního providera, Google Calendar a rozesílku zpráv
+        dokončujeme s prvními pilotními firmami — proto hledáme provozy, které to chtějí zkusit
+        jako první.
+      </p>
+      <p class="muted">
+        Píšeme rovnou, co je hotové a co ne. Radši než abyste to zjistili až u prvního hovoru.
+      </p>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <h2>Chcete to vyzkoušet?</h2>
+      <p>
+        Napište, jaký máte provoz a kolik hovorů denně přibližně přijde. Ozveme se
+        s konkrétním návrhem, jak by to u vás vypadalo.
+      </p>
+      <p class="actions">
+        <a class="button" href="mailto:hav.honza@gmail.com?subject=AI%20recepce%20%E2%80%94%20m%C3%A1m%20z%C3%A1jem"
+          >Napsat e-mail</a
+        >
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    max-width: 42rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 1rem;
+  }
+
+  .small {
+    font-size: 0.92rem;
+    max-width: 38rem;
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .steps li {
+    counter-increment: step;
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+  }
+
+  .steps li h3::before {
+    content: counter(step) '. ';
+    color: var(--accent);
+  }
+
+  .steps li p {
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  .note {
+    margin-top: 1.25rem;
+  }
+
+  .snippet {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+</style>
